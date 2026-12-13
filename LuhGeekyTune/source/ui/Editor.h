@@ -50,6 +50,11 @@ private:
     LookAndFeel_V4 look;
     String hint,notice;
     int noticeTicks=0;
+    // Trackpad gestures: time of the last wheel event, browser travel and the control
+    // being scrolled with its unsnapped normalised position.
+    int64 wheelTime=0;
+    float wheelTravel=0,wheelValue=0;
+    int wheelControl=-1;
     float scale()const{return getWidth()/float(W);}
     int find(Pt);
     void hot(R,int,const String& tip={});

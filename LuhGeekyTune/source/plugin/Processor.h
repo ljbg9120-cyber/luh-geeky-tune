@@ -3,6 +3,14 @@
 #include "dsp/fx/ExtraVoices.h"
 
 namespace yt {
+// Where File::moveToTrash() sends deleted user presets, named the way the OS names it.
+inline juce::String trashName(){
+   #if JUCE_WINDOWS
+    return "Recycle Bin";
+   #else
+    return "Trash";
+   #endif
+}
 struct Display {
     float in=0,out=0,comp=0,ess=0,confidence=0,listenConfidence=0,persona=0;
     int root=0,source=0,mask=0,listenRoot=-1,chord=-1;

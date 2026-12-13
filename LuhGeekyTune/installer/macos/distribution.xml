@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Luh Geeky Tune @VERSION@</title>
+    <organization>audio.nightcircuit</organization>
+    <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false"/>
+    <options customize="allow" require-scripts="false" rootVolumeOnly="true" hostArchitectures="arm64,x86_64"/>
+    <volume-check>
+        <allowed-os-versions>
+            <os-version min="10.13"/>
+        </allowed-os-versions>
+    </volume-check>
+    <welcome file="welcome.rtf"/>
+    <readme file="readme.rtf"/>
+    <conclusion file="conclusion.rtf"/>
+    <background file="background.tiff" mime-type="image/tiff" alignment="bottomleft" scaling="none"/>
+    <background-darkAqua file="background.tiff" mime-type="image/tiff" alignment="bottomleft" scaling="none"/>
+    <choices-outline>
+        <line choice="vst3"/>
+        <line choice="au"/>
+        <line choice="app"/>
+        <line choice="support"/>
+    </choices-outline>
+    <choice id="vst3" title="VST3 plug-in" description="For FL Studio, Ableton Live, Studio One, Reaper, Cubase and Bitwig. Installs Luh Geeky Tune.vst3 in /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="@ID@.vst3"/>
+    </choice>
+    <choice id="au" title="Audio Unit plug-in" description="For Logic Pro, GarageBand and other Audio Unit hosts. Installs Luh Geeky Tune.component in /Library/Audio/Plug-Ins/Components.">
+        <pkg-ref id="@ID@.au"/>
+    </choice>
+    <choice id="app" title="Standalone app" description="Optional app for auditioning sounds with a microphone or interface, without a DAW. Installs Luh Geeky Tune.app in Applications.">
+        <pkg-ref id="@ID@.app"/>
+    </choice>
+    <choice id="support" title="Guide, license and uninstaller" description="Quick start guide, GPLv3 license, full source and the uninstaller in /Library/Application Support/LuhGeekyTune." enabled="false" selected="true">
+        <pkg-ref id="@ID@.support"/>
+    </choice>
+    <pkg-ref id="@ID@.vst3" version="@VERSION@" onConclusion="none">vst3.pkg</pkg-ref>
+    <pkg-ref id="@ID@.au" version="@VERSION@" onConclusion="none">au.pkg</pkg-ref>
+    <pkg-ref id="@ID@.app" version="@VERSION@" onConclusion="none">app.pkg</pkg-ref>
+    <pkg-ref id="@ID@.support" version="@VERSION@" onConclusion="none">support.pkg</pkg-ref>
+</installer-gui-script>

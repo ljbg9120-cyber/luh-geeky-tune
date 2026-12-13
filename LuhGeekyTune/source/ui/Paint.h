@@ -9,7 +9,15 @@ inline const Colour ink(0xff090b14),panel(0xff131625),rim(0xff30354c),soft(0xffa
 constexpr float pi=MathConstants<float>::pi;
 inline String utf(const char* s){return String::fromUTF8(s);}
 inline Font font(float h,int bold=0){
+   #if JUCE_MAC
+    // Segoe UI, Consolas and Bahnschrift only ship with Windows, and JUCE would fall back
+    // to Lucida Grande. Use the closest faces included with every supported macOS:
+    // Helvetica Neue for text, Menlo for values and DIN Alternate for the DIN-style labels.
+    Font f=bold==2?Font("Menlo",h,Font::plain):bold==3?Font("Arial Black",h,Font::plain)
+          :bold==4?Font("DIN Alternate","Bold",h):Font("Helvetica Neue",h,bold==1?Font::bold:Font::plain);
+   #else
     Font f(bold==2?"Consolas":bold==3?"Arial Black":bold==4?"Bahnschrift":"Segoe UI",h,bold==1?Font::bold:Font::plain);
+   #endif
     if(bold==4)f.setExtraKerningFactor(.06f);
     return f;
 }
@@ -44,8 +52,8 @@ inline void chev(Graphics& g,float x,float y,int d,Colour c=soft){
     if(!d){line(g,x-4,y-2,x,y+2,c,1.5f);line(g,x,y+2,x+4,y-2,c,1.5f);}
     else{line(g,x-2*d,y-5,x+3*d,y,c,1.6f);line(g,x+3*d,y,x-2*d,y+5,c,1.6f);}
 }
-inline void logo(Graphics& g,float x,float y){
-    Graphics::ScopedSaveState state(g);g.addTransform(AffineTransform::translation(x,y));
+// The visor mark alone, 46 x 38 units from the origin. Also used for the macOS app icon.
+inline void mark(Graphics& g){
     glow(g,22,20,34,mint.withAlpha(.14f));
     // Cut-glass visor. Pure vectors, including the little star.
     Path mark;
@@ -59,6 +67,10 @@ inline void logo(Graphics& g,float x,float y){
     g.setColour(ink);g.fillPath(eyes);
     for(int j:{0,20})line(g,11+j,23,14+j,19,ice,1.6f);
     Path star;star.addStar({39,5},4,2.f,6.f);g.setColour(frost);g.fillPath(star);
+}
+inline void logo(Graphics& g,float x,float y){
+    Graphics::ScopedSaveState state(g);g.addTransform(AffineTransform::translation(x,y));
+    mark(g);
     auto word=[&](String t,float x0,float w,Colour c){
         auto f=font(30,3);f.setExtraKerningFactor(-.066f);
         GlyphArrangement glyphs;glyphs.addLineOfText(f,t,0,0);Path p;glyphs.createPath(p);

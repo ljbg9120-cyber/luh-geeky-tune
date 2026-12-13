@@ -100,13 +100,38 @@ int main (int argc, char** argv)
 {
     if (argc < 2)
     {
-        std::printf ("usage: WinHost <Luh Geeky Tune.vst3>\n");
+        std::printf ("usage: WinHost <Luh Geeky Tune.vst3 | Luh Geeky Tune.component> [other.vst3]\n");
         return 2;
     }
     juce::ScopedJuceInitialiser_GUI init;
-    juce::VST3PluginFormat vst3;
+    juce::String target (argv[1]);
+   #if ! JUCE_WINDOWS
+    // CTest passes the module binary. On macOS and Linux, JUCE hosts expect the bundle folder.
+    for (auto f = juce::File::getCurrentWorkingDirectory().getChildFile (target); f.exists() && f != f.getParentDirectory(); f = f.getParentDirectory())
+        if (f.isDirectory() && (f.hasFileExtension ("vst3") || f.hasFileExtension ("component")))
+        {
+            target = f.getFullPathName();
+            break;
+        }
+   #endif
+    std::unique_ptr<juce::AudioPluginFormat> format;
+   #if JUCE_PLUGINHOST_AU && JUCE_MAC
+    // An installed (registered) Audio Unit, as the macOS installer test passes it.
+    if (target.endsWithIgnoreCase (".component"))
+        format = std::make_unique<juce::AudioUnitPluginFormat>();
+   #endif
+    if (format == nullptr)
+        format = std::make_unique<juce::VST3PluginFormat>();
+    auto& vst3 = *format;
+    std::printf ("  %s host, %d-bit %s\n", format->getName().toRawUTF8(), (int) sizeof (void*) * 8,
+                #if defined (__aarch64__) || defined (_M_ARM64)
+                 "ARM64"
+                #else
+                 "x86-64"
+                #endif
+                 );
     juce::OwnedArray<juce::PluginDescription> types;
-    vst3.findAllTypesForFile (types, juce::String (argv[1]));
+    vst3.findAllTypesForFile (types, target);
     check (types.size() == 1, "plugin description found", types.size());
     if (types.isEmpty())
         return 1;
@@ -198,7 +223,7 @@ int main (int argc, char** argv)
     check (finite, "output finite", finite ? 1 : 0);
     const double outHz = estimatePitch (out, (int) (1.5 * sr), 8192, sr);
     const double cents = 1200.0 * std::log2 (std::max (1.0, outHz) / 220.0);
-    check (std::abs (cents) < 3.0, "Windows build hard-tunes A3+38c to A3 (cents)", cents);
+    check (std::abs (cents) < 3.0, "Hard-tunes A3+38c to A3 (cents)", cents);
 
     // State round trip into a second instance.
     juce::MemoryBlock state;
@@ -219,7 +244,7 @@ int main (int argc, char** argv)
     check(plugin->hasEditor(),"editor advertised",plugin->hasEditor());
     {
         std::unique_ptr<juce::AudioProcessorEditor> editor(plugin->createEditorIfNeeded());
-        check(editor!=nullptr,"real VST3 editor opens",editor!=nullptr);
+        check(editor!=nullptr,("real "+format->getName()+" editor opens").toRawUTF8(),editor!=nullptr);
         if(editor) {
             std::printf("  editor %dx%d\n",editor->getWidth(),editor->getHeight());
             juce::MessageManager::getInstance()->runDispatchLoopUntil(120);
@@ -274,10 +299,11 @@ int main (int argc, char** argv)
     // Ensure the two products can load side by side.
     if(argc>=3){
         juce::OwnedArray<juce::PluginDescription> legacy;
-        vst3.findAllTypesForFile(legacy,juce::String(argv[2]));
+        juce::VST3PluginFormat other;
+        other.findAllTypesForFile(legacy,juce::String(argv[2]));
         check(legacy.size()==1,"YeatTune scanned for coexistence test",legacy.size());
         if(!legacy.isEmpty()){
-            auto prior=vst3.createInstanceFromDescription(*legacy[0],sr,block,error);
+            auto prior=other.createInstanceFromDescription(*legacy[0],sr,block,error);
             check(prior!=nullptr && legacy[0]->uniqueId!=types[0]->uniqueId && legacy[0]->name!=types[0]->name,
                   "Independent VST3 identities, both instances loaded",prior!=nullptr);
         }

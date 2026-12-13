@@ -89,7 +89,7 @@ void Editor::browser(Graphics& g){
 void Editor::modal(Graphics& g){
     card(g,{319,254,442,216});
     text(g,overlay==Naming?"Save preset":"Delete preset?",{350,273,370,43},23,frost,1);
-    if(overlay==Delete)text(g,"Move "+proc.users[selectedUser].getFileNameWithoutExtension()+" to the Recycle Bin?",{350,319,379,54},16,soft);
+    if(overlay==Delete)text(g,"Move "+proc.users[selectedUser].getFileNameWithoutExtension()+" to the "+trashName()+"?",{350,319,379,54},16,soft);
     button(g,{502,400,104,39},Cancel,"Cancel");
     button(g,{617,400,113,39},overlay==Naming?Accept:Confirm,overlay==Naming?"Save":"Delete",true);
 }

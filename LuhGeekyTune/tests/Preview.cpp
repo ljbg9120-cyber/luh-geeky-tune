@@ -67,6 +67,48 @@ int main(int argc,char** argv){
         ig.fillAll(ui::ink);ig.addTransform(AffineTransform::scale(4.5f));ui::logo(ig,5,6);
         FileOutputStream out(dir.getChildFile("icon.png"));out.setPosition(0);out.truncate();
         if(!PNGImageFormat().writeImageToStream(icon,out))return 8;
+        auto save=[&](const Image& image,const char* name){
+            auto file=dir.getChildFile(name);file.deleteFile();
+            FileOutputStream stream(file);
+            return stream.openedOk()&&PNGImageFormat().writeImageToStream(image,stream);
+        };
+        // macOS installer badge for the bottom left of the Installer window, 180 x 212 points
+        // at 1x and 2x. Its own dark card keeps it readable in light and dark appearance.
+        for(int s:{1,2}){
+            Image badge(Image::ARGB,180*s,212*s,true);Graphics bg(badge);
+            bg.addTransform(AffineTransform::scale((float)s));
+            Rectangle<float> box(4,4,172,204);
+            ui::gradient(bg,box,Colour(0xff1a1e31),Colour(0xff0d101c),16);ui::outline(bg,box,ui::rim,16);
+            {
+                Graphics::ScopedSaveState state(bg);bg.reduceClipRegion(box.reduced(1).toNearestInt());
+                bg.addTransform(AffineTransform::translation(-82,-132).scaled(.9f).translated(90,82));
+                ui::glow(bg,82,136,160,Colour(0x454544ba));
+                for(int k=0;k<61;++k){
+                    float a=2.6f*(k-30)/30, x=std::sin(a),y=-std::cos(a);
+                    ui::line(bg,82+x*69,132+y*69,82+x*(k%5?71:75),132+y*(k%5?71:75),Colour(0xff477277),1);
+                }
+                for(int k=0;k<3;++k){
+                    ui::arc(bg,82,132,63-8.f*k,-2.55f,2.55f,3,Colour(0xff24304b));
+                    ui::arc(bg,82,132,63-8.f*k,-2.55f,2.12f-1.18f*k,3.5f,k==0?ui::mint:k==1?ui::flame:ui::ice);
+                }
+                bg.addTransform(AffineTransform::translation(59,111));ui::mark(bg);
+            }
+            ui::mid(bg,"LUH GEEKY TUNE",{4,158,172,24},15,ui::frost,3);
+            ui::mid(bg,"VST3   /   AU   /   macOS",{4,182,172,18},11.5f,ui::soft,4);
+            if(!save(badge,s==1?"installer-badge.png":"installer-badge@2x.png"))return 10;
+        }
+        // macOS app icon: a 1024 px canvas with the 824 px rounded tile of the system icon grid.
+        Image tile(Image::ARGB,1024,1024,true);Graphics tg(tile);
+        Path shape;shape.addRoundedRectangle(100.f,100.f,824.f,824.f,185.f);
+        DropShadow(Colour(0x66000000),36,{0,14}).drawForPath(tg,shape);
+        tg.setGradientFill(ColourGradient(Colour(0xff1d2238),512,100,ui::ink,512,924,false));tg.fillPath(shape);
+        {
+            Graphics::ScopedSaveState state(tg);tg.reduceClipRegion(shape);
+            ui::glow(tg,512,560,520,Colour(0x2a4cdcca));
+            tg.addTransform(AffineTransform::scale(12.f).translated(236,272));ui::mark(tg);
+        }
+        tg.setColour(ui::mint.withAlpha(.22f));tg.strokePath(shape,PathStrokeType(4));
+        if(!save(tile,"AppIcon-1024.png"))return 11;
     }
     auto testDir=dir.getNonexistentChildFile("preset-check","",true);
     auto instance=std::make_unique<Processor>(testDir);auto& proc=*instance;

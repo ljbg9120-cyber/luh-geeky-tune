@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <chrono>
+#include <cstdint>
 #include <limits>
 #include <new>
 #if defined(_MSC_VER) || defined(__SSE__)
@@ -58,6 +59,10 @@ static double pitch(const std::vector<float>& v,double expected){
 int main(){
 #if defined(_MSC_VER) || defined(__SSE__)
     _mm_setcsr(_mm_getcsr()|0x8040);
+#elif defined(__aarch64__)
+    // Same flush-to-zero state as hosts and JUCE's ScopedNoDenormals: FPCR.FZ is bit 24 on ARM64.
+    uint64_t fpcr;__asm__ __volatile__("mrs %0, fpcr":"=r"(fpcr));
+    __asm__ __volatile__("msr fpcr, %0"::"r"(fpcr|(uint64_t(1)<<24)));
 #endif
     Run r;FastRandom rng;
     int count=0;

@@ -1,0 +1,8 @@
+# Luh Geeky Tune @VERSION@
+Realtime vocal pitch correction and effects for macOS 10.13 or later, native on Apple Silicon and Intel Macs.
+
+Quit FL Studio and any other audio apps before you continue.
+
+This installer adds the VST3 and Audio Unit plug-ins with 168 presets, plus an optional standalone app. The quick start guide, license, full source and an uninstaller go in /Library/Application Support/LuhGeekyTune.
+
+Your other vocal plug-ins and saved presets stay in place.

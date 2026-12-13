@@ -133,7 +133,8 @@ void Editor::mouseDown(const MouseEvent& e){
     }
     if(code==id::live && pt.y>=615 && pt.x<170){change(code,pt.x>101?1.f:0.f);return;}
     if(code==Zoom||code<id::count){
-        if(code!=Zoom && (e.mods.isRightButtonDown()||e.mods.isCommandDown())){change(code,spec(code).initial);return;}
+        // isPopupMenu is the right button everywhere and also Control-click on macOS.
+        if(code!=Zoom && (e.mods.isPopupMenu()||e.mods.isCommandDown())){change(code,spec(code).initial);return;}
         if(code==Zoom||!spec(code).items.isEmpty()){
             if(code!=Zoom&&spec(code).items.size()==2){change(code,1-p[code]);return;}
             for(auto& h:hits)if(h.code==code){select(code,h.r);break;}
@@ -163,17 +164,43 @@ void Editor::mouseDoubleClick(const MouseEvent& e){
     if(isPositiveAndBelow(i,(int)id::count)&&spec(i).items.isEmpty())p.set(i,spec(i).initial,false);
 }
 void Editor::mouseWheelMove(const MouseEvent& e,const MouseWheelDetails& wh){
+    // Notched wheels send one event per detent. Trackpads and the Magic Mouse send many
+    // small smooth events, then momentum after the fingers lift. Those are measured by
+    // distance, with one gesture per pause, so a swipe neither flips through the whole
+    // bank nor fills the undo history.
+    const auto now=e.eventTime.toMilliseconds();
+    const bool fresh=now-wheelTime>350;
+    wheelTime=now;
     if(overlay==Browser){
         hover=-1;hint.clear();
-        if(wh.deltaY<0&&offset+20<int(choices.size()))offset+=20;
-        else if(wh.deltaY>0)offset=std::max(0,offset-20);
+        int dir=0;
+        if(!wh.isSmooth)dir=wh.deltaY<0?1:wh.deltaY>0?-1:0;
+        else if(!wh.isInertial){
+            if(fresh||wheelTravel*wh.deltaY<0)wheelTravel=0;
+            wheelTravel+=wh.deltaY;
+            if(std::abs(wheelTravel)>=.25f){dir=wheelTravel<0?1:-1;wheelTravel=0;}
+        }
+        if(dir>0&&offset+20<int(choices.size()))offset+=20;
+        else if(dir<0)offset=std::max(0,offset-20);
         return;
     }
     int i=find(e.position/scale());
     if(isPositiveAndBelow(i,(int)id::count)&&spec(i).items.isEmpty()){
         auto& s=spec(i);auto* a=p.control[i];
-        float step=std::max(s.step/(s.hi-s.lo),e.mods.isShiftDown()?.0025f:.018f);
-        change(i,a->convertFrom0to1(jlimit(0.f,1.f,a->getValue()+(wh.deltaY>0?step:-step))));
+        // Use the dominant axis, since macOS turns Shift+wheel into horizontal scrolling.
+        // With natural scrolling the deltas are inverted, but moving up should still raise a control.
+        float delta=std::abs(wh.deltaX)>std::abs(wh.deltaY)?-wh.deltaX:wh.deltaY;
+        if(wh.isReversed)delta=-delta;
+        if(delta==0)return;
+        if(!wh.isSmooth){
+            float step=std::max(s.step/(s.hi-s.lo),e.mods.isShiftDown()?.0025f:.018f);
+            change(i,a->convertFrom0to1(jlimit(0.f,1.f,a->getValue()+(delta>0?step:-step))));
+            return;
+        }
+        if(wh.isInertial)return;
+        if(fresh||i!=wheelControl){wheelControl=i;wheelValue=a->getValue();proc.checkpoint();}
+        wheelValue=jlimit(0.f,1.f,wheelValue+delta*(e.mods.isShiftDown()?.04f:.3f));
+        p.set(i,a->convertFrom0to1(wheelValue));
     }
 }
 void Editor::action(int code){

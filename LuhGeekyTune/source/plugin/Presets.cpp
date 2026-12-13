@@ -65,6 +65,12 @@ String Processor::saveUser(String name){
     name=File::createLegalFileName(name.trim()).substring(0,50).trimCharactersAtEnd(". ");
     if(name.isEmpty())return "Choose a name with letters or numbers.";
     auto dir=userDirectory;auto r=dir.createDirectory();
+   #if JUCE_MAC
+    // macOS asks once per host app before anything in it may use Documents. If that
+    // was refused, the OS only reports a permission error, so say where to allow it.
+    if(r.failed()&&r.getErrorMessage().containsIgnoreCase("not permitted"))
+        return "No access to Documents. Allow your DAW in Privacy & Security settings.";
+   #endif
     if(r.failed())return r.getErrorMessage();
     auto file=dir.getNonexistentChildFile(name,".lgtpreset",true);
     DynamicObject::Ptr obj=new DynamicObject();
@@ -97,7 +103,7 @@ String Processor::removeUser(int i){
     if(!isPositiveAndBelow(i,int(users.size())))return "Preset no longer exists.";
     const auto f=users[i];
     if(f.getParentDirectory()!=userDirectory||!f.hasFileExtension("lgtpreset")||!f.moveToTrash())
-        return "Could not move this user preset to the Recycle Bin.";
+        return "Could not move this user preset to the "+trashName()+".";
     if(f.getFileNameWithoutExtension()==userName())custom=false;
     rescan();++revision;return {};
 }

@@ -1,4 +1,8 @@
 cmake_minimum_required(VERSION 3.22)
+# macOS builds one universal binary for Apple Silicon and Intel. Both settings must
+# exist before project(). Other platforms ignore them.
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Oldest macOS version supported")
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "macOS architectures")
 project(LuhGeekyTune VERSION 1.0.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,11 +17,28 @@ add_subdirectory("${JUCE_PATH}" JUCE)
 file(GLOB dsp_sources CONFIGURE_DEPENDS source/dsp/*.cpp)
 add_library(ytcore STATIC ${dsp_sources})
 target_include_directories(ytcore PUBLIC source)
+# Linked into the shared plug-in modules, so it must be position independent on
+# ELF platforms. Windows ignores this and macOS already defaults to it.
+set_target_properties(ytcore PROPERTIES POSITION_INDEPENDENT_CODE ON)
 juce_add_binary_data(ytdata HEADER_NAME BankData.h NAMESPACE BankData SOURCES resources/presets/factory.json)
+set(lgt_formats VST3 Standalone)
+set(lgt_apple_options)
+if(APPLE)
+  # Audio Unit for Logic, GarageBand and other AU hosts. The standalone app reads the
+  # microphone, which macOS only allows with a usage description. The hardened runtime
+  # entitlement is used when the build is signed with a Developer ID for notarization.
+  list(APPEND lgt_formats AU)
+  list(APPEND lgt_apple_options
+    MICROPHONE_PERMISSION_ENABLED TRUE
+    MICROPHONE_PERMISSION_TEXT "Luh Geeky Tune processes the vocal from your microphone or audio interface in real time."
+    HARDENED_RUNTIME_ENABLED TRUE
+    HARDENED_RUNTIME_OPTIONS com.apple.security.device.audio-input)
+endif()
 juce_add_plugin(LuhGeekyTune
   COMPANY_NAME "Night Circuit" BUNDLE_ID audio.nightcircuit.luhgeekytune
   PLUGIN_MANUFACTURER_CODE Ngct PLUGIN_CODE LgTn
-  FORMATS VST3 Standalone
+  FORMATS ${lgt_formats}
+  ${lgt_apple_options}
   PRODUCT_NAME "Luh Geeky Tune" DESCRIPTION "Realtime vocal pitch correction and effects"
   IS_SYNTH FALSE NEEDS_MIDI_INPUT TRUE NEEDS_MIDI_OUTPUT FALSE
   IS_MIDI_EFFECT FALSE EDITOR_WANTS_KEYBOARD_FOCUS FALSE
@@ -44,6 +65,10 @@ if(BUILD_TESTING AND NOT CMAKE_CROSSCOMPILING)
   juce_add_console_app(WinHost PRODUCT_NAME "WinHost")
   target_sources(WinHost PRIVATE tests/WinHost.cpp)
   target_compile_definitions(WinHost PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1)
+  if(APPLE)
+    # The macOS installer test also loads the installed Audio Unit through this host.
+    target_compile_definitions(WinHost PRIVATE JUCE_PLUGINHOST_AU=1)
+  endif()
   target_link_libraries(WinHost PRIVATE juce::juce_audio_processors juce::juce_audio_formats juce::juce_recommended_config_flags)
   if(MSVC)
     target_link_options(WinHost PRIVATE /STACK:8388608)

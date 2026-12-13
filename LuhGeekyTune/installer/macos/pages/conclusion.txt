@@ -1,0 +1,10 @@
+# Luh Geeky Tune is installed
+FL Studio: choose Options > Manage plugins > Find installed plugins, then add Luh Geeky Tune to your vocal mixer insert.
+
+Logic Pro and GarageBand: open it from Audio Units > Night Circuit.
+
+Ableton Live: in Settings > Plug-Ins, turn on Use VST3 Plug-In System Folders (or Use Audio Units) and rescan.
+
+New instances start in Live with Geeky Lead. Set Key and Scale to match your beat, then try Flow. For existing songs, select Live to record.
+
+The quick start guide is in /Library/Application Support/LuhGeekyTune.

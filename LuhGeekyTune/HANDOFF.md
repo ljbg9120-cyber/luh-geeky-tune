@@ -35,6 +35,14 @@ python LuhGeekyTune\installer\build.py build build\dist --sandbox-test
 
 The Live script optionally takes an earlier render_full.exe as its second argument. The regression script optionally takes an earlier build directory containing render.exe. WinHost.exe accepts an extra path to the old VST3 for side-by-side checks. The standalone is built separately from the installer. Source includes the build and NSIS recipes. Keep the supplied license and dependency notices with the distribution.
 
+## macOS
+
+The same source builds on macOS 10.13 or later as one universal binary (arm64 and x86_64): VST3, Audio Unit (aumf LgTn Ngct, so MIDI target notes work) and the standalone app, which declares microphone use. Bundles share the identifier audio.nightcircuit.luhgeekytune. Platform differences are limited to font choices in Paint.h (Helvetica Neue, Menlo, DIN Alternate, Arial Black), Trash wording, a Documents permission hint, Control-click as reset, and trackpad scrolling, which is measured by distance with one undo step per gesture. Notched wheels behave as on Windows. ytcore is now position independent so the plug-in also links on Linux.
+
+Run Build-macOS.command, or LuhGeekyTune/Build-macOS.sh with --rosetta (Intel slices under Rosetta), --signal-tests (NumPy checks) and --install-test (real install and removal with sudo, CI only). installer/macos/build_macos.py ad-hoc signs the bundles, adds the app icon rendered by Preview, builds component packages (VST3, AU, app, support) with relocation disabled, a product archive with Customize choices and a .dmg with Read Me First.txt. Support files go in /Library/Application Support/LuhGeekyTune, including the uninstaller, which keeps saved presets and unrelated files. Set MACOS_SIGN_APP, MACOS_SIGN_INSTALLER and MACOS_NOTARY_PROFILE to sign with a Developer ID and notarize.
+
+The GitHub workflow runs on macos-15 and publishes the dmg, pkg, checksums, screenshots and logs as the mac-build release. Its install test loads the installed VST3 and AU in WinHost natively and under Rosetta, runs auval -strict for both architectures and pluginval at strictness 10, starts the standalone app, then uninstalls, reinstalls without the app and uninstalls again.
+
 ## Verification and scope
 
 The Checks folder in the full handoff contains logs. The native Windows test host scans and opens the effect, processes a synthetic vowel, tests state recall and verifies Live, Studio and dedicated room routes. CTest exercises all 168 sounds, browser search, shortcut hit areas, undo, save and reload, invalid presets, sidechain isolation, MIDI, key links, sample rates, bypass alignment and realtime processing under automation.
