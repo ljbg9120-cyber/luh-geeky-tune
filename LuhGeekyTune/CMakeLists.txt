@@ -74,6 +74,7 @@ if(BUILD_TESTING AND NOT CMAKE_CROSSCOMPILING)
   if(APPLE)
     # The macOS installer test also loads the installed Audio Unit through this host.
     target_compile_definitions(WinHost PRIVATE JUCE_PLUGINHOST_AU=1)
+    target_link_libraries(WinHost PRIVATE "-framework CoreAudioKit")
   endif()
   target_link_libraries(WinHost PRIVATE juce::juce_audio_processors juce::juce_audio_formats juce::juce_recommended_config_flags)
   if(MSVC)
