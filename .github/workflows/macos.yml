@@ -1,0 +1,60 @@
+# Builds the universal macOS installer on a GitHub-hosted Mac, runs every test (including
+# a real install, auval and pluginval) and publishes the result as the "mac-build" release.
+# All build logic is in LuhGeekyTune/Build-macOS.sh, so it also runs on any Mac.
+name: macOS installer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  macos:
+    name: Build, test and package (Apple Silicon + Intel)
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      BUILD_DIR: build-mac
+      PLUGINVAL_VERSION: v1.0.4
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Tools
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check numpy
+          command -v ninja >/dev/null || brew install ninja
+          arch -x86_64 /usr/bin/true 2>/dev/null || sudo softwareupdate --install-rosetta --agree-to-license
+          if curl -fsSL -o "$RUNNER_TEMP/pluginval.zip" "https://github.com/Tracktion/pluginval/releases/download/$PLUGINVAL_VERSION/pluginval_macOS.zip"; then
+            unzip -q "$RUNNER_TEMP/pluginval.zip" -d "$RUNNER_TEMP/pluginval"
+            echo "PLUGINVAL=$RUNNER_TEMP/pluginval/pluginval.app/Contents/MacOS/pluginval" >> "$GITHUB_ENV"
+          else
+            echo "::warning::pluginval $PLUGINVAL_VERSION could not be downloaded; skipping it."
+          fi
+          sw_vers; xcodebuild -version; cmake --version | head -1
+      - name: Build, test and package
+        shell: bash
+        run: ./LuhGeekyTune/Build-macOS.sh --rosetta --signal-tests --install-test 2>&1 | tee build-mac.log
+      - name: Publish
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          files=()
+          logs=(); for p in build-mac.log "$BUILD_DIR/Testing" "$BUILD_DIR/dist/install-test" "$BUILD_DIR/macos-installer/distribution.xml"; do [ -e "$p" ] && logs+=("$p"); done
+          [ ${#logs[@]} -gt 0 ] && tar czf ci-logs.tar.gz "${logs[@]}" && files+=(ci-logs.tar.gz)
+          [ -d "$BUILD_DIR/shots" ] && (cd "$BUILD_DIR" && zip -qr ../ui-screenshots.zip shots -x 'shots/preset-check*') && files+=(ui-screenshots.zip)
+          for f in "$BUILD_DIR"/dist/LuhGeekyTune-*-macOS.dmg "$BUILD_DIR"/dist/LuhGeekyTune-*-macOS.pkg "$BUILD_DIR"/dist/SHA256SUMS-macOS.txt; do
+            [ -f "$f" ] && files+=("$f")
+          done
+          if [ "$OUTCOME" = success ]; then title="Mac build: passed (${GITHUB_SHA::7})"; else title="Mac build: FAILED (${GITHUB_SHA::7})"; fi
+          notes="Built from ${GITHUB_SHA} by run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Download the .dmg, open it and run Install Luh Geeky Tune.pkg. See Read Me First.txt inside for the one-time Open Anyway step."
+          gh release delete mac-build --cleanup-tag --yes 2>/dev/null || true
+          gh release create mac-build --prerelease --target "$GITHUB_SHA" --title "$title" --notes "$notes" "${files[@]}"
