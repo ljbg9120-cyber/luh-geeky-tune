@@ -1,0 +1,90 @@
+LUH GEEKY TUNE   /   1.0.0   /   WINDOWS x64
+Night Circuit   •   Vocal pitch correction and effects
+
+FIRST TAKE
+
+1. Close FL Studio and other audio hosts. Run LuhGeekyTune-Setup-1.0.0-x64.exe.
+   This unsigned installer needs administrator approval. It installs the VST3
+   separately from YeatTune. You can keep both. Pick one installation method.
+2. Open FL Studio. Choose Options > Manage plugins > Find installed plugins.
+   Search for Luh Geeky Tune and add it to your vocal mixer insert.
+3. Start with Geeky Lead in Live. Set Key AND Scale to match your instrumental.
+   Chromatic allows all 12 notes. Key alone will not narrow the choices.
+4. Click Tune only above the graph. Try Hard for a sharp snap, Flow for melodic
+   rap or Natural for more bends. Turn Tune only off to bring the FX back.
+5. Click Save and give your sound a name. New presets go in
+   Documents\LuhGeekyTune\Presets. Duplicate names get their own files.
+
+RECORDING
+
+Use a single dry vocal on the main input. For a Scarlett, start with the
+Focusrite ASIO driver and a 64-sample buffer. Try 128 if your system crackles.
+If you hear two voices while monitoring through the DAW, check direct monitoring
+on the interface. Other mixer and master effects may introduce more latency.
+
+Live adds 96 samples at 48 kHz to the lead path (2 ms nominal). The interface,
+the rest of the mixer and note detection add time. Pitch shifts vary the delay.
+Studio uses longer analysis and supports independent formants. Choose it for
+mixing or layered parts. Stop playback before changing engine, voice range,
+Studio stabilizer or Space mode. Changing these can reset the reverb.
+
+DIAL IT IN
+
+• If tuning hops between two notes, raise Note grip. Start at 35% and try 70%.
+  Lower it if fast runs feel stuck. Grip responds differently to steady slides.
+• Consonants protects short noisy attacks in Live. Start at 85%. Use De-ess
+  for loud S sounds. It changes their level, while Consonants changes tuning.
+• Try Low 60 Hz for deep vocals. Use Mid 80 Hz for most leads. If the vocal is
+  breathy, gently raise Sensitivity. Lower it if room noise causes false notes.
+• Retune is in milliseconds. Start near zero for a hard snap, 8 to 20 for a
+  little movement and 40 to 80 for a softer sound. Negative values anticipate
+  changes. Amount controls strength. Negative Sustain keeps more vibrato.
+• The purple trace shows detected pitch. Mint shows the tuning curve before
+  effects. The cents number shows requested movement including transposition.
+  While Audition is on Edit, click the note strip to add or remove targets.
+  Choose Bell or Chord to preview. In Studio look under Setup for Audition.
+• Shift-drag for fine adjustments. Right-click a control to restore its initial
+  value. Use A/B to compare settings and the curved arrows to undo or redo.
+  Click the preset name for search. Try "get busy" without the accent.
+  Keep scale holds your current map when changing sounds.
+• Tune only isolates the tuned lead. Mix, Output and Safety still work.
+  The power icon compares against the latency-aligned original.
+• In Setup, adjust the window from 75% to 150%. Hover for help in the footer.
+
+FIND THE KEY
+
+If you know the beat's key, set it manually. Otherwise send the instrumental
+to the optional Beat sidechain and choose Listen once. Play a section with
+clear chords. Click Capture early or wait for the result. Beat Lock keeps
+following. With an empty sidechain the detector uses the vocal, which can be
+ambiguous. Check relative major/minor results by ear. Chord lock needs a beat.
+Key link shares settings within one host process. Use separate groups for
+different songs. MIDI Held notes restricts pitch classes. Melody uses the
+most recent held note. Route MIDI to the plug-in in your host first.
+
+KEEP REVERB AFTER A LIMITER OR GATE
+
+1. First slot — Luh Geeky Tune in Live with Space > Reverb at 0%.
+2. Next slot — your vocal limiter or noise gate.
+3. Last slot — another Luh Geeky Tune. Open Space > Mode > Post reverb.
+   Start at 15% Reverb, 55% Room size, 45% Damping and 25 ms Pre-delay.
+
+For a separate effects bus, choose Wet return. Both room modes skip tuning and
+report zero samples of delay. A downstream gate can cut any effect's tail.
+Switch Mode to Vocal to get back to tuning. Presets keep the current route.
+
+SOUNDS
+
+The Geeky bank has eleven new sounds. Try Straight In for dry punches, No
+Gravity for high echoes and Ghost Text for alternating lines. There are also
+9 leads, 15 era sounds, 93 track interpretations and 40 ad-libs. Song keys
+and tempos are estimates from the supplied song table. Delays use host tempo.
+These are original settings without artist affiliation.
+
+FILES AND REMOVAL
+
+The installer places Luh Geeky Tune.vst3 in the system Common Files\VST3
+folder. The guide, source and GPLv3 text are in Program Files\LuhGeekyTune.
+Remove Luh Geeky Tune VST3 (x64) through Windows Installed apps. User presets
+are kept. Manual copies must be removed separately. The standalone app in
+the full handoff runs separately and is optional.

@@ -1,0 +1,98 @@
+# Song data for YeatTune song presets.
+# Tracklists: Deezer API (albums 413512087 Up 2 Më, 306780107 2 Alivë (Geëk Pack), 413511647 4L, 410170217 AftërLyfe).
+# Key / mode / BPM / mood / energy / danceability: SongBPM (songbpm.com, "Song data provided by Spotify"), retrieved 2026-12-12.
+# Spotify's analysis is automatic; relative major/minor keys share the same notes, so snapping is identical either way.
+# album	no	title	duration_s	key	mode	bpm	mood	energy	dance
+Up 2 Më	1	Cmon	102	A♯/B♭	minor	140	neutral	average	somewhat danceable
+Up 2 Më	2	Morning mudd	144	G♯/A♭	major	138	somber	average	somewhat danceable
+Up 2 Më	3	Got rich	121	A♯/B♭	minor	142	neutral	average	very danceable
+Up 2 Më	4	Lët ya know	153	C♯/D♭	major	147	somber	average	very danceable
+Up 2 Më	5	Stayëd tha same	155	C	major	142	upbeat	average	very danceable
+Up 2 Më	6	Gët Busy	157	A♯/B♭	minor	140	melancholic	average	very danceable
+Up 2 Më	7	Rokstar	133	F♯/G♭	major	158	upbeat	high	somewhat danceable
+Up 2 Më	8	Trëndy way (feat. SeptembersRich)	200	A♯/B♭	minor	144	somber	average	very danceable
+Up 2 Më	9	Swërved It	137	E	major	77	neutral	high	somewhat danceable
+Up 2 Më	10	Ya Ya	138	F	minor	76	somber	high	very danceable
+Up 2 Më	11	U could tëll	148	B	minor	142	somber	average	very danceable
+Up 2 Më	12	Factz	161	C♯/D♭	major	131	neutral	average	very danceable
+Up 2 Më	13	Bak on ëm	120	G♯/A♭	major	128	somber	average	very danceable
+Up 2 Më	14	Hëy	157	G♯/A♭	major	70	somber	average	very danceable
+Up 2 Më	15	Turban	155	C♯/D♭	major	148	somber	high	very danceable
+Up 2 Më	16	Twizzy Rich	161	G♯/A♭	major	140	somber	high	somewhat danceable
+Up 2 Më	17	Told ya	188	G♯/A♭	minor	145	upbeat	high	very danceable
+Up 2 Më	18	Monëy so big	160	D	major	138	somber	average	very danceable
+Up 2 Më	19	Dëserve it	110	G♯/A♭	major	76	neutral	average	very danceable
+Up 2 Më	20	Kant changë	130	A	minor	155	somber	high	very danceable
+Up 2 Më	21	Callin më	155	B	minor	130	somber	high	very danceable
+Up 2 Më	22	Lying 4 fun	303	G	major	139	melancholic	average	very danceable
+2 Alivë (Geëk Pack)	1	Poppin	167	G	major	75	melancholic	high	very danceable
+2 Alivë (Geëk Pack)	2	Outsidë	231	B	major	75	somber	average	very danceable
+2 Alivë (Geëk Pack)	3	Rëal six	209	F	minor	138	somber	high	very danceable
+2 Alivë (Geëk Pack)	4	Nvr again	166	A♯/B♭	minor	156	neutral	average	very danceable
+2 Alivë (Geëk Pack)	5	Luh gëek	176	A♯/B♭	minor	142	melancholic	average	very danceable
+2 Alivë (Geëk Pack)	6	Rackz got më	181	F	minor	143	somber	average	very danceable
+2 Alivë (Geëk Pack)	7	Doublë	170	F	major	124	somber	high	very danceable
+2 Alivë (Geëk Pack)	8	On tha linë	155	C♯/D♭	minor	149	melancholic	average	very danceable
+2 Alivë (Geëk Pack)	9	Jus bëtter	188	A♯/B♭	minor	74	melancholic	average	very danceable
+2 Alivë (Geëk Pack)	10	Jump	192	C♯/D♭	minor	140	somber	high	very danceable
+2 Alivë (Geëk Pack)	11	Dnt lië	212	G♯/A♭	major	145	somber	high	very danceable
+2 Alivë (Geëk Pack)	12	Rollin	216	G	major	76	melancholic	average	very danceable
+2 Alivë (Geëk Pack)	13	Taliban	178	D	major	140	neutral	average	very danceable
+2 Alivë (Geëk Pack)	14	Narcoticz	230	C♯/D♭	major	117	melancholic	average	very danceable
+2 Alivë (Geëk Pack)	15	Call më	220	C	major	140	neutral	average	very danceable
+2 Alivë (Geëk Pack)	16	Kant dië	161	F	minor	140	somber	average	very danceable
+2 Alivë (Geëk Pack)	17	Gëek high	153	B	minor	140	somber	high	very danceable
+2 Alivë (Geëk Pack)	18	Luh m	210	C♯/D♭	major	75	somber	average	very danceable
+2 Alivë (Geëk Pack)	19	Smooktobër	175	G♯/A♭	major	148	melancholic	average	very danceable
+2 Alivë (Geëk Pack)	20	Still countin	170	D	major	141	somber	high	very danceable
+2 Alivë (Geëk Pack)	21	Big tonka	207	A♯/B♭	minor	130	melancholic	high	very danceable
+2 Alivë (Geëk Pack)	22	Kant rëlax	159	E	minor	145	somber	high	somewhat danceable
+2 Alivë (Geëk Pack)	23	No commënt	151	C♯/D♭	major	147	melancholic	high	very danceable
+2 Alivë (Geëk Pack)	24	3G	170	C♯/D♭	major	136	melancholic	average	very danceable
+2 Alivë (Geëk Pack)	25	Nëw turban	167	G♯/A♭	major	138	upbeat	high	very danceable
+2 Alivë (Geëk Pack)	26	Hatër	152	B	minor	158	neutral	high	very danceable
+2 Alivë (Geëk Pack)	27	Way back	193	G♯/A♭	major	114	somber	average	very danceable
+2 Alivë (Geëk Pack)	28	Luv monëy	214	E	major	70	somber	high	somewhat danceable
+2 Alivë (Geëk Pack)	29	Dub	153	D	major	76	somber	average	very danceable
+4L	1	Tëslas & Rovers	185	G	major	140	melancholic	average	somewhat danceable
+4L	2	Sorry Bout That	186	F♯/G♭	minor	142	neutral	high	very danceable
+4L	3	Forëally / 4Ly	191	F	minor	140	somber	average	very danceable
+4L	4	Jus Wokëup	139	G♯/A♭	major	75	somber	high	very danceable
+4L	5	Goin Back 2 Ella	171	C♯/D♭	major	143	neutral	high	very danceable
+4L	6	WTF	139	G♯/A♭	major	76	somber	high	very danceable
+4L	7	Chanëlly	160	G♯/A♭	major	132	neutral	high	very danceable
+4L	8	Off Tha Lot	123	A	major	140	somber	average	very danceable
+4L	9	Big Stonëz	167	F	minor	76	neutral	average	somewhat danceable
+4L	10	Talk 2 God	169	B	major	159	somber	average	very danceable
+4L	11	Provë sum (feat. SeptembersRich)	152	D	major	143	neutral	average	somewhat danceable
+4L	12	Sidëwayz	157	F	major	70	somber	average	somewhat danceable
+4L	13	All I See	214	F	minor	138	exuberant	average	very danceable
+4L	14	Swërved It	154	A	minor	152	neutral	high	very danceable
+4L	15	Mountain Climbërs	164	G♯/A♭	major	155	neutral	average	very danceable
+4L	16	Money Twërk	139	G♯/A♭	minor	131	melancholic	high	very danceable
+4L	17	Ok Kool	162	A	minor	80	neutral	high	very danceable
+4L	18	Bëd Side	189	C♯/D♭	major	132	neutral	average	somewhat danceable
+4L	19	Livë Hi	192	F	minor	157	upbeat	high	very danceable
+4L	20	Trië 2 Tell U outro	209	E	minor	71	melancholic	low	somewhat danceable
+AftërLyfe	1	No morë talk	239	A	minor	77	neutral	average	very danceable
+AftërLyfe	2	Shmunk	230	G	minor	142	melancholic	high	very danceable
+AftërLyfe	3	Bëttr 0ff	230	C	major	125	neutral	average	very danceable
+AftërLyfe	4	Rav3 p4rty	199	C♯/D♭	major	140	somber	low	somewhat danceable
+AftërLyfe	5	Nun id change	211	C♯/D♭	minor	100	melancholic	average	very danceable
+AftërLyfe	6	Woa...!	170	A♯/B♭	minor	144	somber	low	very danceable
+AftërLyfe	7	Now	272	D	major	134	melancholic	low	very danceable
+AftërLyfe	8	Slamm	145	C	major	142	melancholic	low	very danceable
+AftërLyfe	9	7 nightz	185	G♯/A♭	major	148	somber	average	very danceable
+AftërLyfe	10	Mëan feen	192	E	major	140	neutral	average	very danceable
+AftërLyfe	11	How it go	184	G	major	76	somber	average	very danceable
+AftërLyfe	12	Sum 2 do	153	D	major	151	melancholic	average	very danceable
+AftërLyfe	13	Back up	133	G♯/A♭	major	130	somber	average	very danceable
+AftërLyfe	14	Split	143	F♯/G♭	minor	141	neutral	average	very danceable
+AftërLyfe	15	Bad bënd / DëMON	182	F♯/G♭	major	137	somber	average	somewhat danceable
+AftërLyfe	16	Hëavyweight	149	C	major	142	melancholic	low	very danceable
+AftërLyfe	17	Watch	137	G♯/A♭	minor	123	upbeat	low	very danceable
+AftërLyfe	18	Shhhh	194	G♯/A♭	major	142	somber	average	somewhat danceable
+AftërLyfe	19	Back homë	211	G	minor	114	somber	low	very danceable
+AftërLyfe	20	Type monëy	192	G♯/A♭	minor	130	somber	high	very danceable
+AftërLyfe	21	Dëmon tied	163	A	minor	150	melancholic	average	very danceable
+AftërLyfe	22	Mysëlf	150	D♯/E♭	major	134	neutral	high	very danceable
