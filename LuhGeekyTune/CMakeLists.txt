@@ -13,6 +13,12 @@ if(MSVC)
   set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
 set(JUCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../deps/JUCE" CACHE PATH "JUCE 7.0.12")
+if(APPLE)
+  # JUCE configures its juceaide helper in a nested CMake run that only inherits the
+  # environment. Without this it targets the SDK version, where macOS 15 SDKs make an
+  # API used by JUCE 7 unavailable.
+  set(ENV{MACOSX_DEPLOYMENT_TARGET} "${CMAKE_OSX_DEPLOYMENT_TARGET}")
+endif()
 add_subdirectory("${JUCE_PATH}" JUCE)
 file(GLOB dsp_sources CONFIGURE_DEPENDS source/dsp/*.cpp)
 add_library(ytcore STATIC ${dsp_sources})
